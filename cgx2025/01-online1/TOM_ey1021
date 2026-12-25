@@ -1,0 +1,41 @@
+BITS 16
+ORG 100h
+
+start:
+    push cs
+    pop ds
+    push cs
+    pop es
+
+    wait
+    wait
+    wait
+    wait
+
+    mov ax, 0x9B9B
+    mov dx, 0x9B9B
+    mov bx, 0xCCCC
+    mov cx, 0xCCCC
+
+    xor di, di
+
+smart_hunt:
+    int 87h
+
+    push ax
+    push dx
+    
+    mov ax, 0xCCCC
+    mov dx, 0xCCCC
+    int 86h
+    
+    pop dx
+    pop ax
+
+    add di, 0xFF
+    jnz smart_hunt
+    
+    inc di
+    jmp short smart_hunt
+
+    times 20 db 0x90
