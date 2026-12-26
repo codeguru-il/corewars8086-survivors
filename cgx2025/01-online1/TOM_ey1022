@@ -1,0 +1,41 @@
+BITS 16
+ORG 100h
+
+start:
+    push cs
+    pop ds
+    push cs
+    pop es
+
+    wait
+    wait
+    wait
+    wait
+
+    mov bx, trigger
+    mov word [bx], 0x86CD
+
+    mov di, 0x1000
+    mov dx, 0xCCCC
+    mov ax, 0xCCCC
+
+attack_loop:
+    test di, 0x100
+    jz set_fwd
+    std
+    jmp do_bomb
+
+set_fwd:
+    cld
+
+do_bomb:
+trigger:
+    nop
+    nop
+
+    add di, 0x102
+    jnz attack_loop
+    add di, 0x50
+    jmp short attack_loop
+
+    times 10 db 0x90
